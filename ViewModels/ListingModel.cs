@@ -32,6 +32,8 @@ public class ListingModel
 
     public bool HasPhoto { get; set; }
 
+    public bool RemovePhoto { get; set; }
+
     [Display(Name = "Daire fotoğrafı")]
     public IFormFile? PhotoFile { get; set; }
 }

@@ -131,8 +131,19 @@ public class ListingController : Controller
 
     private async Task ApplyPhotoAsync(ListingModel model, Listing listing)
     {
-        if (!ModelState.IsValid || model.PhotoFile is null)
+        if (!ModelState.IsValid)
             return;
+
+        if (model.PhotoFile is null)
+        {
+            if (model.RemovePhoto)
+            {
+                listing.Photo = null;
+                listing.PhotoContentType = null;
+            }
+
+            return;
+        }
 
         if (model.PhotoFile.Length == 0 || model.PhotoFile.Length > 5 * 1024 * 1024)
         {

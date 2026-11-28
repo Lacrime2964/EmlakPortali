@@ -42,9 +42,16 @@
         <input asp-for="PhotoFile" type="file" accept="image/jpeg,image/png" class="form-control" aria-describedby="photo-help" />
         <div id="photo-help" class="form-text">İsteğe bağlı. JPG veya PNG, en fazla 5 MB.</div>
         <span asp-validation-for="PhotoFile" class="text-danger"></span>
+        <input asp-for="RemovePhoto" type="hidden" />
         <img id="photo-preview" class="photo-preview mt-3"
              src="@(Model.HasPhoto ? Url.Action("Photo", new { id = Model.Id }) : null)"
-             alt="Daire fotoğrafı önizlemesi" hidden="@(!Model.HasPhoto)" />
+             alt="Daire fotoğrafı önizlemesi" hidden="@(!Model.HasPhoto || Model.RemovePhoto)" />
+        <div class="mt-2">
+            <button id="remove-photo" type="button" class="btn btn-outline-danger btn-sm"
+                    hidden="@(!Model.HasPhoto || Model.RemovePhoto)">Fotoğrafı kaldır</button>
+            <small id="photo-removal-note" class="text-muted" role="status"
+                   hidden="@(!Model.HasPhoto || !Model.RemovePhoto)">Kayıtlı fotoğraf, kaydedince kaldırılacak.</small>
+        </div>
     </div>
     <div class="d-flex gap-2">
         <button class="btn btn-success" type="submit">Kaydet</button>
@@ -56,18 +63,32 @@
     <script>
         const input = document.getElementById('PhotoFile');
         const preview = document.getElementById('photo-preview');
+        const removeButton = document.getElementById('remove-photo');
+        const removePhoto = document.getElementById('RemovePhoto');
+        const removalNote = document.getElementById('photo-removal-note');
         const savedPhoto = preview.getAttribute('src');
         let previewUrl;
 
-        input.addEventListener('change', function () {
+        function updatePreview() {
             if (previewUrl) URL.revokeObjectURL(previewUrl);
             const file = input.files[0];
             previewUrl = file && ['image/jpeg', 'image/png'].includes(file.type) &&
                 file.size <= 5 * 1024 * 1024 ? URL.createObjectURL(file) : null;
-            const source = previewUrl || savedPhoto;
+            const removeSavedPhoto = removePhoto.value.toLowerCase() === 'true';
+            const source = previewUrl || (removeSavedPhoto ? null : savedPhoto);
             if (source) preview.src = source;
             else preview.removeAttribute('src');
             preview.hidden = !source;
+            removeButton.hidden = !file && !source;
+            removeButton.textContent = file ? 'Seçimi kaldır' : 'Fotoğrafı kaldır';
+            removalNote.hidden = !savedPhoto || !removeSavedPhoto || !!file;
+        }
+
+        input.addEventListener('change', updatePreview);
+        removeButton.addEventListener('click', function () {
+            if (input.files.length) input.value = '';
+            else removePhoto.value = 'true';
+            updatePreview();
         });
     </script>
 }
