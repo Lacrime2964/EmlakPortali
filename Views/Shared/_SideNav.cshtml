@@ -1,0 +1,10 @@
+<aside class="admin-nav">
+    <a class="brand" asp-controller="Listing" asp-action="Index">Emlak Portalı</a>
+    <nav aria-label="Yönetim menüsü">
+        <a asp-controller="Listing" asp-action="Index">İlanlar</a>
+        <a asp-controller="Category" asp-action="Index">Kategoriler</a>
+    </nav>
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-outline-light btn-sm">Çıkış yap</button>
+    </form>
+</aside>

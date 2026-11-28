@@ -1,0 +1,74 @@
+body {
+    background: #f5f5ef;
+    color: #162821;
+    min-height: 100vh;
+}
+
+.admin-nav {
+    background: #173b30;
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+}
+
+.admin-nav nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.admin-nav a {
+    color: #f4f7f4;
+    text-decoration: none;
+}
+
+.admin-nav a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.card {
+    border-color: #dce5dd;
+    border-radius: .85rem;
+    box-shadow: 0 .25rem 1rem #173b3008;
+}
+
+.login-card {
+    max-width: 29rem;
+    margin-top: 8vh;
+}
+
+.form-card {
+    max-width: 44rem;
+}
+
+.filter {
+    max-width: 20rem;
+}
+
+@media (min-width: 992px) {
+    body:has(.admin-nav) {
+        display: grid;
+        grid-template-columns: 14rem minmax(0, 1fr);
+    }
+
+    .admin-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 1.5rem;
+    }
+
+    .admin-nav nav {
+        flex-direction: column;
+    }
+
+    .admin-nav form {
+        margin-top: auto;
+    }
+}
