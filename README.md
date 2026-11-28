@@ -21,6 +21,7 @@
 
 - **Kategoriler** üzerinden bir kategori ekleyin ve düzenleyin.
 - **İlanlar** sayfasında bu kategoriyle bir ilan ekleyin ve düzenleyin.
+- İlan formunda isteğe bağlı olarak en fazla 5 MB boyutunda tek JPG veya PNG fotoğrafı yükleyin. Fotoğrafı kaydetmeden önce önizleyebilir, kaydettikten sonra ilan listesinde görebilirsiniz.
 - İlan listesindeki kategori filtresini değiştirin. AJAX yalnızca tablonun satırlarını yeniler.
 - İlan varken kategoriyi silmeyi deneyin. Önce ilanı silin, ardından kategoriyi silin.
 - Çıkış yaptıktan sonra ilan veya kategori sayfasını açmayı deneyin. Giriş sayfasına yönlendirilirsiniz.

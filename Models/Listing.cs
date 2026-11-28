@@ -15,6 +15,11 @@ public class Listing : BaseEntity
 
     public decimal Price { get; set; }
 
+    public byte[]? Photo { get; set; }
+
+    [MaxLength(20)]
+    public string? PhotoContentType { get; set; }
+
     public int CategoryId { get; set; }
     public Category Category { get; set; } = null!;
 }

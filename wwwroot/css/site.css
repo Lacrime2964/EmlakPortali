@@ -52,6 +52,20 @@ body {
     max-width: 20rem;
 }
 
+.photo-preview {
+    width: min(100%, 22rem);
+    max-height: 16rem;
+    object-fit: contain;
+    border-radius: .6rem;
+}
+
+.listing-thumbnail {
+    width: 4.5rem;
+    height: 3.25rem;
+    object-fit: cover;
+    border-radius: .35rem;
+}
+
 @media (min-width: 992px) {
     body:has(.admin-nav) {
         display: grid;

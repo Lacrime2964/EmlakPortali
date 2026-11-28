@@ -5,7 +5,7 @@
 }
 
 <h1 class="h2 mb-4">@ViewData["Title"]</h1>
-<form asp-action="@action" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" method="post" class="card form-card p-4">
+<form asp-action="@action" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" method="post" enctype="multipart/form-data" class="card form-card p-4">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="mb-3">
         <label asp-for="Title" class="form-label"></label>
@@ -37,8 +37,37 @@
         <textarea asp-for="Description" class="form-control" rows="4"></textarea>
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
+    <div class="mb-4">
+        <label asp-for="PhotoFile" class="form-label"></label>
+        <input asp-for="PhotoFile" type="file" accept="image/jpeg,image/png" class="form-control" aria-describedby="photo-help" />
+        <div id="photo-help" class="form-text">İsteğe bağlı. JPG veya PNG, en fazla 5 MB.</div>
+        <span asp-validation-for="PhotoFile" class="text-danger"></span>
+        <img id="photo-preview" class="photo-preview mt-3"
+             src="@(Model.HasPhoto ? Url.Action("Photo", new { id = Model.Id }) : null)"
+             alt="Daire fotoğrafı önizlemesi" hidden="@(!Model.HasPhoto)" />
+    </div>
     <div class="d-flex gap-2">
         <button class="btn btn-success" type="submit">Kaydet</button>
         <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
     </div>
 </form>
+
+@section Scripts {
+    <script>
+        const input = document.getElementById('PhotoFile');
+        const preview = document.getElementById('photo-preview');
+        const savedPhoto = preview.getAttribute('src');
+        let previewUrl;
+
+        input.addEventListener('change', function () {
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            const file = input.files[0];
+            previewUrl = file && ['image/jpeg', 'image/png'].includes(file.type) &&
+                file.size <= 5 * 1024 * 1024 ? URL.createObjectURL(file) : null;
+            const source = previewUrl || savedPhoto;
+            if (source) preview.src = source;
+            else preview.removeAttribute('src');
+            preview.hidden = !source;
+        });
+    </script>
+}

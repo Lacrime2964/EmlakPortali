@@ -13,7 +13,8 @@ public static class ViewModelMapper
         City = listing.City,
         Price = listing.Price,
         CategoryId = listing.CategoryId,
-        CategoryName = listing.Category?.Name
+        CategoryName = listing.Category?.Name,
+        HasPhoto = listing.PhotoContentType != null
     };
 
     public static void Apply(ListingModel model, Listing listing)

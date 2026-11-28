@@ -29,4 +29,9 @@ public class ListingModel
     public int CategoryId { get; set; }
 
     public string? CategoryName { get; set; }
+
+    public bool HasPhoto { get; set; }
+
+    [Display(Name = "Daire fotoğrafı")]
+    public IFormFile? PhotoFile { get; set; }
 }
